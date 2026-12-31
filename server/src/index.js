@@ -13,25 +13,38 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI =
   process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/ai-interview-mocker";
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const configuredOrigins = (process.env.CLIENT_URL || "")
   .split(",")
   .map((url) => url.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
-app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (curl, health checks, server-to-server)
-      if (!origin) return callback(null, true);
-      const normalized = origin.replace(/\/$/, "");
-      if (allowedOrigins.includes(normalized)) {
-        return callback(null, true);
-      }
-      return callback(new Error("Not allowed by CORS"));
-    },
-    credentials: true,
-  })
-);
+const defaultAllowedOrigins = ["http://localhost:5173", "http://127.0.0.1:5173"];
+const projectVercelPattern =
+  /^https:\/\/(ai-interview-mocker|kovai)[a-z0-9-]*\.vercel\.app$/i;
+
+function isOriginAllowed(origin) {
+  if (!origin) return true;
+  const normalized = origin.replace(/\/$/, "");
+  if (defaultAllowedOrigins.includes(normalized)) return true;
+  if (configuredOrigins.includes(normalized)) return true;
+  if (projectVercelPattern.test(normalized)) return true;
+  return false;
+}
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (isOriginAllowed(origin)) {
+      return callback(null, true);
+    }
+    return callback(null, false);
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
+  credentials: true,
+};
+
+app.use(cors(corsOptions));
+app.options("*", cors(corsOptions));
 app.use(express.json());
 
 let dbPromise = null;
@@ -64,7 +77,7 @@ app.use(async (_req, res, next) => {
 });
 
 app.get("/", (_req, res) => {
-  res.json({ message: "AI Interview Mocker API is running" });
+  res.json({ message: "Kovai API is running" });
 });
 
 app.get("/api/health", (_req, res) => {
