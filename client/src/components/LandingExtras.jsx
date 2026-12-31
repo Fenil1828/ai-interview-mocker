@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/collapsible";
 
 const STATS = [
-  { value: "50K+", label: "Mock Sessions Completed" },
+  { value: "200+", label: "Mock Sessions Completed" },
   { value: "95%", label: "Reported Confidence Boost" },
   { value: "0ms", label: "Live Speech-to-Text Sync" },
   { value: "24/7", label: "Instant AI Coaching" },
