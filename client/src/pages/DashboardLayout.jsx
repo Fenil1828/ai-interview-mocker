@@ -4,9 +4,9 @@ import Header from "@/components/Header";
 
 function DashboardLayout() {
   return (
-    <div>
+    <div className="min-h-screen bg-gray-50/50">
       <Header />
-      <div className="mx-5 md:mx-20 lg:mx-36">
+      <div className="mx-auto max-w-screen-xl px-5 md:px-10 lg:px-12">
         <Outlet />
       </div>
     </div>

@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { LoaderCircle, Trash2, X } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Calendar,
+  LoaderCircle,
+  Trash2,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,37 +52,55 @@ function InterviewItemCard({ interview, onDeleted }) {
 
   return (
     <>
-      <div className="group relative border shadow-sm rounded-lg p-3.5 bg-white transition-all duration-200 hover:border-gray-300 hover:shadow-md">
+      <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md">
         <button
           type="button"
           onClick={() => setConfirmOpen(true)}
           title="Delete interview"
           aria-label={`Delete ${interview?.jobPosition}`}
-          className="absolute right-2.5 top-2.5 rounded-md p-1 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600"
+          className="absolute right-3.5 top-3.5 rounded-lg p-1.5 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-600"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <h2 className="pr-7 font-bold text-primary truncate">
-          {interview?.jobPosition}
-        </h2>
-        <h2 className="text-sm text-gray-600">
-          {interview?.jobExperience} Years of Experience
-        </h2>
-        <h2 className="text-xs text-gray-400">
-          Created At:{interview.createdAt}
-        </h2>
-        <div className="flex justify-between mt-3 gap-3">
+        <div>
+          <h2 className="pr-8 text-base font-semibold tracking-tight text-gray-900 truncate">
+            {interview?.jobPosition}
+          </h2>
+          {interview?.jobDesc && (
+            <p className="mt-1 text-xs text-gray-500 line-clamp-1">
+              {interview.jobDesc}
+            </p>
+          )}
+
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px] text-gray-500">
+            <span className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2.5 py-0.5 font-medium text-gray-700">
+              <Briefcase className="h-3 w-3" />
+              {interview?.jobExperience} yrs exp
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Calendar className="h-3 w-3 text-gray-400" />
+              {interview?.createdAt}
+            </span>
+          </div>
+        </div>
+
+        <div className="mt-5 flex gap-2.5 border-t border-gray-100 pt-3.5">
           <Button
             size="sm"
             variant="outline"
-            className="w-full"
+            className="w-full rounded-xl text-xs font-medium"
             onClick={onFeedbackPress}
           >
             Feedback
           </Button>
-          <Button size="sm" className="w-full" onClick={onStart}>
+          <Button
+            size="sm"
+            className="group/btn w-full rounded-xl text-xs font-medium"
+            onClick={onStart}
+          >
             Start
+            <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5" />
           </Button>
         </div>
       </div>

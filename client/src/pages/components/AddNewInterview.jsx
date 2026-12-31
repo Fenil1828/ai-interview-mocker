@@ -1,6 +1,12 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, LoaderCircle, Lock } from "lucide-react";
+import {
+  ArrowRight,
+  LoaderCircle,
+  Lock,
+  Plus,
+  Sparkles,
+} from "lucide-react";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -24,8 +30,10 @@ function AddNewInterview({ billingStatus }) {
   const navigate = useNavigate();
   const apiRequest = useApi();
 
+  const limitReached = Boolean(billingStatus?.limitReached);
+
   const handleCardClick = () => {
-    if (billingStatus?.limitReached) {
+    if (limitReached) {
       toast.error(
         `You've used all ${billingStatus.freeLimit} free mock interviews. Upgrade to Pro to continue.`
       );
@@ -67,25 +75,62 @@ function AddNewInterview({ billingStatus }) {
   };
 
   return (
-    <div>
-      <div
-        className={`p-10 border rounded-lg bg-secondary hover:scale-105 hover:shadow-md cursor-pointer transition-all border-dashed ${
-          billingStatus?.limitReached ? "border-amber-300" : ""
-        }`}
+    <div className="h-full">
+      <button
+        type="button"
         onClick={handleCardClick}
+        className={`group flex h-full w-full flex-col justify-between rounded-2xl border p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md ${
+          limitReached
+            ? "border-amber-200 bg-amber-50/50 hover:border-amber-300"
+            : "border-dashed border-primary/35 bg-white hover:border-primary hover:bg-primary/[0.02]"
+        }`}
       >
-        <h2 className="text-lg text-center flex items-center justify-center gap-2">
-          {billingStatus?.limitReached && (
-            <Lock className="h-4 w-4 text-amber-600" />
-          )}
-          <span>+ Add New</span>
-        </h2>
-        {billingStatus?.limitReached && (
-          <p className="mt-1 text-center text-xs text-amber-700">
-            Free limit reached — Upgrade to Pro
+        <div className="flex items-start justify-between gap-4">
+          <div
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-xl transition-all duration-300 ${
+              limitReached
+                ? "bg-amber-100 text-amber-700"
+                : "bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white group-hover:scale-105"
+            }`}
+          >
+            {limitReached ? (
+              <Lock className="h-5 w-5" />
+            ) : (
+              <Plus className="h-5 w-5" />
+            )}
+          </div>
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium ${
+              limitReached
+                ? "bg-amber-100 text-amber-800"
+                : "bg-gray-100 text-gray-600"
+            }`}
+          >
+            <Sparkles className="h-3 w-3" />
+            {limitReached ? "Limit reached" : "AI Powered"}
+          </span>
+        </div>
+
+        <div className="mt-6">
+          <h2 className="text-lg font-semibold tracking-tight text-gray-900">
+            {limitReached
+              ? "Free Plan Limit Reached"
+              : "Start a New Mock Interview"}
+          </h2>
+          <p className="mt-1.5 text-sm text-gray-500">
+            {limitReached
+              ? `You've completed all ${
+                  billingStatus?.freeLimit || 3
+                } free rounds. Upgrade to Pro for unlimited interviews.`
+              : "Enter your target role, tech stack, and experience — Kovai generates custom questions in seconds."}
           </p>
-        )}
-      </div>
+        </div>
+
+        <div className="mt-6 flex items-center gap-2 text-sm font-semibold text-primary">
+          <span>{limitReached ? "Upgrade to Pro" : "Create Interview"}</span>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </div>
+      </button>
 
       {/* Upgrade Limit Reached Modal */}
       <Dialog open={openLimitDialog} onOpenChange={setOpenLimitDialog}>
@@ -136,7 +181,7 @@ function AddNewInterview({ billingStatus }) {
               <form onSubmit={onSubmit}>
                 <div>
                   <h2>
-                    Add Details about yout job position/role, Job description
+                    Add Details about your job position/role, Job description
                     and years of experience
                   </h2>
 
