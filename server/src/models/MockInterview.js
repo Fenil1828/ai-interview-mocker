@@ -30,6 +30,13 @@ const mockInterviewSchema = new mongoose.Schema(
       type: Number,
       default: 90,
     },
+    hasResume: {
+      type: Boolean,
+      default: false,
+    },
+    resumeFileName: {
+      type: String,
+    },
     createdBy: {
       type: String,
       required: true,

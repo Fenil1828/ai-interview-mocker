@@ -398,6 +398,12 @@ function LandingExtras() {
               Questions
             </Link>
             <Link
+              to="/dashboard/analytics"
+              className="hover:text-primary transition-colors"
+            >
+              Analytics
+            </Link>
+            <Link
               to="/dashboard/upgrade"
               className="hover:text-primary transition-colors"
             >

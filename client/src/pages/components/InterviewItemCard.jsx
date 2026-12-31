@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Briefcase,
   Calendar,
+  FileText,
   LoaderCircle,
   Trash2,
   X,
@@ -84,6 +85,12 @@ function InterviewItemCard({ interview, onDeleted }) {
             >
               {difficulty}
             </span>
+            {interview?.hasResume && (
+              <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                <FileText className="h-2.5 w-2.5" />
+                Resume
+              </span>
+            )}
           </div>
 
           <h2 className="pr-6 text-base font-semibold tracking-tight text-gray-900 truncate">

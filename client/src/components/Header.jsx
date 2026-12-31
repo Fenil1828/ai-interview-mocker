@@ -51,6 +51,16 @@ function Header() {
             Questions
           </li>
         </Link>
+        <Link to="/dashboard/analytics">
+          <li
+            className={`hover:text-primary hover:font-bold transition-all
+            cursor-pointer
+            ${path == "/dashboard/analytics" && "text-primary font-bold"}
+            `}
+          >
+            Analytics
+          </li>
+        </Link>
         <Link to="/dashboard/upgrade">
           <li
             className={`hover:text-primary hover:font-bold transition-all

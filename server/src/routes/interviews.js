@@ -21,6 +21,8 @@ router.post("/", async (req, res) => {
       roundType = "Technical",
       difficulty = "Intermediate",
       timerSeconds = 90,
+      resumeText = "",
+      resumeFileName = "",
     } = req.body;
     if (!jobPosition || !jobDesc || jobExperience === undefined) {
       return res.status(400).json({
@@ -78,6 +80,16 @@ router.post("/", async (req, res) => {
         "Ask crisp, direct, fast-paced questions answerable clearly in under 60 seconds.",
     }[safeRound];
 
+    const cleanResume = String(resumeText || "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 6000);
+    const hasResume = cleanResume.length >= 40;
+
+    const resumeSection = hasResume
+      ? `\n\nCANDIDATE RESUME (use this heavily — ask deep, specific follow-up questions about their REAL projects, internships, work experience, tools, and technical decisions mentioned in this resume):\n"""\n${cleanResume}\n"""\n`
+      : "";
+
     const inputPrompt =
       "Job position: " +
       jobPosition +
@@ -91,6 +103,7 @@ router.post("/", async (req, res) => {
       safeDifficulty +
       ". " +
       roundGuidance +
+      resumeSection +
       " Give us " +
       questionCount +
       " interview questions along with ideal answers in JSON format as an array with 'question' and 'answer' fields only.";
@@ -110,6 +123,8 @@ router.post("/", async (req, res) => {
       roundType: safeRound,
       difficulty: safeDifficulty,
       timerSeconds: safeTimer,
+      hasResume,
+      resumeFileName: hasResume ? String(resumeFileName || "").slice(0, 120) : undefined,
       createdBy: req.user.email,
       createdAt: moment().format("DD-MM-yyyy"),
     });

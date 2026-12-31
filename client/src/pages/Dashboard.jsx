@@ -4,12 +4,12 @@ import { useUser } from "@clerk/react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
+  BarChart3,
   BookOpen,
   Compass,
   Crown,
   Layers,
   MessageSquareText,
-  Sparkles,
 } from "lucide-react";
 import AddNewInterview from "./components/AddNewInterview";
 import InterviewList from "./components/InterviewList";
@@ -235,6 +235,12 @@ function Dashboard() {
           <div className="mt-4 space-y-2">
             {[
               {
+                label: "Analytics & Progress",
+                desc: "Rating, pace & filler charts",
+                icon: BarChart3,
+                to: "/dashboard/analytics",
+              },
+              {
                 label: "Practice Question Bank",
                 desc: "Review all saved Q&As",
                 icon: BookOpen,
@@ -245,12 +251,6 @@ function Dashboard() {
                 desc: "Setup & interview tips",
                 icon: Compass,
                 to: "/dashboard/how",
-              },
-              {
-                label: isPro ? "Manage Pro Plan" : "Upgrade to Pro",
-                desc: isPro ? "Active subscription" : "Unlock unlimited rounds",
-                icon: Sparkles,
-                to: "/dashboard/upgrade",
               },
             ].map((item) => {
               const Icon = item.icon;

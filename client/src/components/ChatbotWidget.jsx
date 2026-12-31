@@ -28,6 +28,16 @@ function getPageContext(pathname = "/") {
       ],
     };
   }
+  if (pathname.startsWith("/dashboard/analytics")) {
+    return {
+      nudge: "Need score insights?",
+      prompts: [
+        "How do I lower filler words?",
+        "What is an optimal WPM pace?",
+        "How to raise my rating?",
+      ],
+    };
+  }
   if (pathname.startsWith("/dashboard/questions")) {
     return {
       nudge: "Need answer tips?",

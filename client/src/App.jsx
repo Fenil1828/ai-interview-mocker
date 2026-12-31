@@ -9,6 +9,7 @@ import SignUpPage from "@/pages/SignUpPage";
 import DashboardLayout from "@/pages/DashboardLayout";
 import Dashboard from "@/pages/Dashboard";
 import Questions from "@/pages/Questions";
+import Analytics from "@/pages/Analytics";
 import Upgrade from "@/pages/Upgrade";
 import HowItWorks from "@/pages/HowItWorks";
 import Interview from "@/pages/Interview";
@@ -35,6 +36,7 @@ function App() {
         >
           <Route index element={<Dashboard />} />
           <Route path="questions" element={<Questions />} />
+          <Route path="analytics" element={<Analytics />} />
           <Route path="upgrade" element={<Upgrade />} />
           <Route path="how" element={<HowItWorks />} />
           <Route path="interview/:interviewId" element={<Interview />} />

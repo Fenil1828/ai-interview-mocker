@@ -1,12 +1,17 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
+  CheckCircle2,
   Clock,
+  FileText,
   LoaderCircle,
   Lock,
   Plus,
   Sparkles,
+  Upload,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -44,7 +49,11 @@ function AddNewInterview({ billingStatus }) {
   const [roundType, setRoundType] = useState("Technical");
   const [difficulty, setDifficulty] = useState("Intermediate");
   const [timerSeconds, setTimerSeconds] = useState(90);
+  const [resumeData, setResumeData] = useState(null); // { fileName, text, wordCount, pageCount }
+  const [parsingPdf, setParsingPdf] = useState(false);
+  const [dragActive, setDragActive] = useState(false);
   const [loading, setLoading] = useState(false);
+  const fileInputRef = useRef(null);
   const navigate = useNavigate();
   const apiRequest = useApi();
 
@@ -61,6 +70,40 @@ function AddNewInterview({ billingStatus }) {
     setOpenDailog(true);
   };
 
+  const handleResumeFile = async (file) => {
+    if (!file) return;
+    setParsingPdf(true);
+    try {
+      const { extractTextFromPdf } = await import("@/lib/resumeParser");
+      const parsed = await extractTextFromPdf(file);
+      setResumeData({
+        fileName: file.name,
+        text: parsed.text,
+        wordCount: parsed.wordCount,
+        pageCount: parsed.pageCount,
+      });
+      toast.success(
+        `Resume analyzed (${parsed.wordCount} words across ${parsed.pageCount} page${
+          parsed.pageCount > 1 ? "s" : ""
+        })`
+      );
+    } catch (err) {
+      console.error("PDF parse error:", err);
+      toast.error(err.message || "Failed to read PDF resume");
+    } finally {
+      setParsingPdf(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+    const file = e.dataTransfer?.files?.[0];
+    if (file) handleResumeFile(file);
+  };
+
   const onSubmit = async (e) => {
     setLoading(true);
     e.preventDefault();
@@ -74,6 +117,8 @@ function AddNewInterview({ billingStatus }) {
           roundType,
           difficulty,
           timerSeconds,
+          resumeText: resumeData?.text || "",
+          resumeFileName: resumeData?.fileName || "",
         }),
       });
 
@@ -128,7 +173,7 @@ function AddNewInterview({ billingStatus }) {
             }`}
           >
             <Sparkles className="h-3 w-3" />
-            {limitReached ? "Limit reached" : "AI Powered"}
+            {limitReached ? "Limit reached" : "AI + Resume Ready"}
           </span>
         </div>
 
@@ -143,7 +188,7 @@ function AddNewInterview({ billingStatus }) {
               ? `You've completed all ${
                   billingStatus?.freeLimit || 3
                 } free rounds. Upgrade to Pro for unlimited interviews.`
-              : "Choose your round type, difficulty, and timer — Kovai generates custom AI questions in seconds."}
+              : "Upload your resume (PDF) or enter a role — Kovai generates personalized AI deep-dive questions."}
           </p>
         </div>
 
@@ -201,9 +246,116 @@ function AddNewInterview({ billingStatus }) {
             <DialogDescription asChild>
               <form onSubmit={onSubmit} className="space-y-4 pt-1 text-gray-700">
                 <p className="text-sm text-gray-500">
-                  Add your target role, skills, round type, difficulty, and
-                  optional answer countdown timer.
+                  Optionally upload your PDF resume so AI asks deep follow-up
+                  questions about your real projects &amp; experience.
                 </p>
+
+                {/* Resume PDF Upload Zone */}
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-semibold text-gray-700">
+                      Resume PDF{" "}
+                      <span className="font-normal text-gray-400">
+                        (optional — highly recommended)
+                      </span>
+                    </label>
+                    {resumeData && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 border border-emerald-200">
+                        <CheckCircle2 className="h-3 w-3" />
+                        Personalized Mode
+                      </span>
+                    )}
+                  </div>
+
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    className="hidden"
+                    onChange={(e) => handleResumeFile(e.target.files?.[0])}
+                  />
+
+                  <AnimatePresence mode="wait">
+                    {resumeData ? (
+                      <motion.div
+                        key="resume-ready"
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-emerald-600 shadow-sm">
+                            <FileText className="h-4 w-4" />
+                          </div>
+                          <div className="min-w-0">
+                            <p className="text-xs font-semibold text-gray-900 truncate">
+                              {resumeData.fileName}
+                            </p>
+                            <p className="text-[11px] text-emerald-700">
+                              {resumeData.wordCount} words extracted •{" "}
+                              {resumeData.pageCount} page
+                              {resumeData.pageCount > 1 ? "s" : ""}
+                            </p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setResumeData(null)}
+                          className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-white hover:text-red-600"
+                          aria-label="Remove resume"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="resume-drop"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onDragOver={(e) => {
+                          e.preventDefault();
+                          setDragActive(true);
+                        }}
+                        onDragLeave={() => setDragActive(false)}
+                        onDrop={handleDrop}
+                        onClick={() =>
+                          !parsingPdf && fileInputRef.current?.click()
+                        }
+                        className={`flex cursor-pointer items-center justify-center gap-3 rounded-xl border-2 border-dashed p-4 text-center transition-all duration-200 ${
+                          dragActive
+                            ? "border-primary bg-primary/5 scale-[1.01]"
+                            : "border-gray-200 bg-gray-50/70 hover:border-primary/50 hover:bg-white"
+                        }`}
+                      >
+                        {parsingPdf ? (
+                          <div className="flex items-center gap-2 text-xs font-medium text-primary">
+                            <LoaderCircle className="h-4 w-4 animate-spin" />
+                            <span>Reading PDF resume...</span>
+                          </div>
+                        ) : (
+                          <>
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-primary shadow-sm">
+                              <Upload className="h-4 w-4" />
+                            </div>
+                            <div className="text-left">
+                              <p className="text-xs font-semibold text-gray-800">
+                                Drop your resume PDF here, or{" "}
+                                <span className="text-primary underline">
+                                  browse
+                                </span>
+                              </p>
+                              <p className="text-[11px] text-gray-500">
+                                Processed privately in your browser (max 8 MB)
+                              </p>
+                            </div>
+                          </>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
 
                 <div>
                   <label className="text-xs font-semibold text-gray-700">
@@ -327,11 +479,13 @@ function AddNewInterview({ billingStatus }) {
                   >
                     Cancel
                   </Button>
-                  <Button type="submit" disabled={loading}>
+                  <Button type="submit" disabled={loading || parsingPdf}>
                     {loading ? (
                       <>
                         <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                        Generating from AI...
+                        {resumeData
+                          ? "Tailoring from Resume..."
+                          : "Generating from AI..."}
                       </>
                     ) : (
                       "Start Interview"
