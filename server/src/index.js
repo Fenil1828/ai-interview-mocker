@@ -6,6 +6,7 @@ import interviewRoutes from "./routes/interviews.js";
 import answerRoutes from "./routes/answers.js";
 import paymentRoutes from "./routes/payments.js";
 import reviewRoutes from "./routes/reviews.js";
+import chatRoutes from "./routes/chat.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -77,6 +78,7 @@ app.use("/api/interviews", interviewRoutes);
 app.use("/api/answers", answerRoutes);
 app.use("/api/payments", paymentRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Start local server only when not running inside Vercel serverless
 if (!process.env.VERCEL) {

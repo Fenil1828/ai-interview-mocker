@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import ChatbotWidget from "@/components/ChatbotWidget";
 import Home from "@/pages/Home";
 import SignInPage from "@/pages/SignInPage";
 import SignUpPage from "@/pages/SignUpPage";
@@ -49,6 +50,7 @@ function App() {
 
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <ChatbotWidget />
     </BrowserRouter>
   );
 }
