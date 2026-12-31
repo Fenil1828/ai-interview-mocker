@@ -8,6 +8,7 @@ import {
   Crown,
   Home,
   LayoutDashboard,
+  Mail,
   Menu,
   X,
 } from "lucide-react";
@@ -21,6 +22,7 @@ const NAV_ITEMS = [
   { label: "Analytics", to: "/dashboard/analytics", icon: BarChart3 },
   { label: "Upgrade", to: "/dashboard/upgrade", icon: Crown },
   { label: "How it Works?", to: "/dashboard/how", icon: Compass },
+  { label: "Contact", to: "/contact", icon: Mail },
 ];
 
 function Header() {

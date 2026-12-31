@@ -28,6 +28,16 @@ function getPageContext(pathname = "/") {
       ],
     };
   }
+  if (pathname.startsWith("/contact")) {
+    return {
+      nudge: "Need a quick answer?",
+      prompts: [
+        "Who built Kovai?",
+        "How do I contact Fenil?",
+        "How does Kovai work?",
+      ],
+    };
+  }
   if (pathname.startsWith("/dashboard/analytics")) {
     return {
       nudge: "Need score insights?",

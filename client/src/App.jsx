@@ -13,6 +13,7 @@ const Questions = lazy(() => import("@/pages/Questions"));
 const Analytics = lazy(() => import("@/pages/Analytics"));
 const Upgrade = lazy(() => import("@/pages/Upgrade"));
 const HowItWorks = lazy(() => import("@/pages/HowItWorks"));
+const Contact = lazy(() => import("@/pages/Contact"));
 const Interview = lazy(() => import("@/pages/Interview"));
 const StartInterview = lazy(() => import("@/pages/StartInterview"));
 const Feedback = lazy(() => import("@/pages/Feedback"));
@@ -36,6 +37,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/sign-in/*" element={<SignInPage />} />
           <Route path="/sign-up/*" element={<SignUpPage />} />
+          <Route path="/contact" element={<Contact />} />
 
           <Route
             path="/dashboard"

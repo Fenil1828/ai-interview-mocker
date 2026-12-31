@@ -416,6 +416,12 @@ function LandingExtras() {
               How it Works?
             </Link>
             <Link
+              to="/contact"
+              className="hover:text-primary transition-colors"
+            >
+              Contact
+            </Link>
+            <Link
               to="/sign-in"
               className="hover:text-primary transition-colors"
             >
