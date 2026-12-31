@@ -20,7 +20,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { useApi } from "@/lib/api";
 import { formatDuration, parseNumericRating } from "@/lib/speechAnalytics";
-import { downloadInterviewPdfReport } from "@/lib/pdfReport";
 
 function Feedback() {
   const { interviewId } = useParams();
@@ -97,10 +96,11 @@ function Feedback() {
     return { avgRating, avgWpm, totalFillers, avgClarity };
   }, [feedbackList]);
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
     if (!feedbackList.length) return;
     setDownloading(true);
     try {
+      const { downloadInterviewPdfReport } = await import("@/lib/pdfReport");
       downloadInterviewPdfReport({
         interview,
         feedbackList,

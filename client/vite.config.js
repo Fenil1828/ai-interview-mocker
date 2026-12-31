@@ -9,6 +9,18 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "vendor-react": ["react", "react-dom", "react-router-dom"],
+          "vendor-motion": ["framer-motion"],
+          "vendor-clerk": ["@clerk/react"],
+          "vendor-charts": ["recharts"],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     proxy: {
