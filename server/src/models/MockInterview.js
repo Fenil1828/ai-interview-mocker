@@ -18,6 +18,18 @@ const mockInterviewSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
+    roundType: {
+      type: String,
+      default: "Technical",
+    },
+    difficulty: {
+      type: String,
+      default: "Intermediate",
+    },
+    timerSeconds: {
+      type: Number,
+      default: 90,
+    },
     createdBy: {
       type: String,
       required: true,

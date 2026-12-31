@@ -10,7 +10,7 @@ router.use(authMiddleware);
 
 router.post("/", async (req, res) => {
   try {
-    const { mockIdRef, question, correctAns, userAns } = req.body;
+    const { mockIdRef, question, correctAns, userAns, speechMetrics } = req.body;
     if (!mockIdRef || !question || !userAns) {
       return res
         .status(400)
@@ -38,6 +38,7 @@ router.post("/", async (req, res) => {
       feedback: jsonFeedbackResp?.feedback,
       rating: String(jsonFeedbackResp?.rating ?? ""),
       userEmail: req.user.email,
+      speechMetrics: speechMetrics && typeof speechMetrics === "object" ? speechMetrics : undefined,
       createdAt: moment().format("DD-MM-yyyy"),
     });
 

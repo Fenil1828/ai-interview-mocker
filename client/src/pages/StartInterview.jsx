@@ -32,6 +32,7 @@ function StartInterview() {
   };
 
   const handleNavigateQuestion = async (nextIndex) => {
+    if (nextIndex === activeQuestionIndex) return;
     if (saveAnswerRef.current) {
       await saveAnswerRef.current();
     }
@@ -48,13 +49,15 @@ function StartInterview() {
   return (
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        {/* Questions  */}
+        {/* Questions + Round Info + Animated Timer */}
         <QuestionsSection
           mockInterviewQuestion={mockInterviewQuestion}
           activeQuestionIndex={activeQuestionIndex}
+          onSelectQuestion={handleNavigateQuestion}
+          interviewData={interviewData}
         />
 
-        {/* Video/ Audio Recording  */}
+        {/* Video / Audio Recording + Live Speech Analytics */}
         <RecordAnswerSection
           mockInterviewQuestion={mockInterviewQuestion}
           activeQuestionIndex={activeQuestionIndex}
@@ -63,9 +66,10 @@ function StartInterview() {
           onSavingChange={setIsSaving}
         />
       </div>
-      <div className="flex justify-end gap-6 pb-10">
+      <div className="flex justify-end gap-4 pb-10">
         {activeQuestionIndex > 0 && (
           <Button
+            variant="outline"
             disabled={isSaving}
             onClick={() => handleNavigateQuestion(activeQuestionIndex - 1)}
           >
@@ -92,7 +96,7 @@ function StartInterview() {
             {isSaving ? (
               <>
                 <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
-                Saving & Finishing...
+                Saving &amp; Finishing...
               </>
             ) : (
               "End Interview"

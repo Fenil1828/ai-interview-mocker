@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
+  Clock,
   LoaderCircle,
   Lock,
   Plus,
@@ -20,12 +21,29 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useApi } from "@/lib/api";
 
+const ROUND_TYPES = [
+  "Technical",
+  "HR / Behavioral",
+  "System Design",
+  "Rapid Fire",
+];
+const DIFFICULTIES = ["Beginner", "Intermediate", "Senior"];
+const TIMER_OPTIONS = [
+  { label: "Off", value: 0 },
+  { label: "60s", value: 60 },
+  { label: "90s", value: 90 },
+  { label: "120s", value: 120 },
+];
+
 function AddNewInterview({ billingStatus }) {
   const [openDailog, setOpenDailog] = useState(false);
   const [openLimitDialog, setOpenLimitDialog] = useState(false);
   const [jobPosition, setJobPosition] = useState("");
   const [jobDesc, setJobDesc] = useState("");
   const [jobExperience, setJobExperience] = useState("");
+  const [roundType, setRoundType] = useState("Technical");
+  const [difficulty, setDifficulty] = useState("Intermediate");
+  const [timerSeconds, setTimerSeconds] = useState(90);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
   const apiRequest = useApi();
@@ -53,6 +71,9 @@ function AddNewInterview({ billingStatus }) {
           jobPosition,
           jobDesc,
           jobExperience,
+          roundType,
+          difficulty,
+          timerSeconds,
         }),
       });
 
@@ -122,7 +143,7 @@ function AddNewInterview({ billingStatus }) {
               ? `You've completed all ${
                   billingStatus?.freeLimit || 3
                 } free rounds. Upgrade to Pro for unlimited interviews.`
-              : "Enter your target role, tech stack, and experience — Kovai generates custom questions in seconds."}
+              : "Choose your round type, difficulty, and timer — Kovai generates custom AI questions in seconds."}
           </p>
         </div>
 
@@ -172,47 +193,133 @@ function AddNewInterview({ billingStatus }) {
 
       {/* New Interview Form Dialog */}
       <Dialog open={openDailog} onOpenChange={setOpenDailog}>
-        <DialogContent className="max-w-2xl">
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="text-2xl">
-              Tell us more about your job interviwing
+              Configure Your Mock Interview
             </DialogTitle>
             <DialogDescription asChild>
-              <form onSubmit={onSubmit}>
-                <div>
-                  <h2>
-                    Add Details about your job position/role, Job description
-                    and years of experience
-                  </h2>
+              <form onSubmit={onSubmit} className="space-y-4 pt-1 text-gray-700">
+                <p className="text-sm text-gray-500">
+                  Add your target role, skills, round type, difficulty, and
+                  optional answer countdown timer.
+                </p>
 
-                  <div className="mt-7 my-3">
-                    <label>Job Role/Job Position</label>
-                    <Input
-                      placeholder="Ex. Full Stack Developer"
-                      required
-                      onChange={(event) => setJobPosition(event.target.value)}
-                    />
-                  </div>
-                  <div className=" my-3">
-                    <label>Job Description/ Tech Stack (In Short)</label>
-                    <Textarea
-                      placeholder="Ex. React, Angular, NodeJs, MySql etc"
-                      required
-                      onChange={(event) => setJobDesc(event.target.value)}
-                    />
-                  </div>
-                  <div className=" my-3">
-                    <label>Years of experience</label>
-                    <Input
-                      placeholder="Ex.5"
-                      type="number"
-                      max="100"
-                      required
-                      onChange={(event) => setJobExperience(event.target.value)}
-                    />
+                <div>
+                  <label className="text-xs font-semibold text-gray-700">
+                    Job Role / Position
+                  </label>
+                  <Input
+                    className="mt-1"
+                    placeholder="Ex. Full Stack Developer"
+                    required
+                    value={jobPosition}
+                    onChange={(event) => setJobPosition(event.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-gray-700">
+                    Job Description / Tech Stack
+                  </label>
+                  <Textarea
+                    className="mt-1"
+                    rows={2}
+                    placeholder="Ex. React, Node.js, MongoDB, REST APIs"
+                    required
+                    value={jobDesc}
+                    onChange={(event) => setJobDesc(event.target.value)}
+                  />
+                </div>
+
+                <div>
+                  <label className="text-xs font-semibold text-gray-700">
+                    Years of Experience
+                  </label>
+                  <Input
+                    className="mt-1"
+                    placeholder="Ex. 3"
+                    type="number"
+                    min="0"
+                    max="60"
+                    required
+                    value={jobExperience}
+                    onChange={(event) => setJobExperience(event.target.value)}
+                  />
+                </div>
+
+                {/* Round Type Selector */}
+                <div>
+                  <label className="text-xs font-semibold text-gray-700">
+                    Round Type
+                  </label>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    {ROUND_TYPES.map((type) => (
+                      <button
+                        key={type}
+                        type="button"
+                        onClick={() => setRoundType(type)}
+                        className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-all duration-150 ${
+                          roundType === type
+                            ? "border-primary bg-primary text-white shadow-sm"
+                            : "border-gray-200 bg-gray-50 text-gray-700 hover:border-gray-300 hover:bg-white"
+                        }`}
+                      >
+                        {type}
+                      </button>
+                    ))}
                   </div>
                 </div>
-                <div className="flex gap-5 justify-end">
+
+                {/* Difficulty & Timer Row */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="text-xs font-semibold text-gray-700">
+                      Difficulty
+                    </label>
+                    <div className="mt-1.5 flex gap-2">
+                      {DIFFICULTIES.map((level) => (
+                        <button
+                          key={level}
+                          type="button"
+                          onClick={() => setDifficulty(level)}
+                          className={`flex-1 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-all duration-150 ${
+                            difficulty === level
+                              ? "border-primary bg-primary/10 text-primary"
+                              : "border-gray-200 bg-gray-50 text-gray-600 hover:bg-white"
+                          }`}
+                        >
+                          {level}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="flex items-center gap-1 text-xs font-semibold text-gray-700">
+                      <Clock className="h-3.5 w-3.5 text-gray-400" />
+                      Timer per Question
+                    </label>
+                    <div className="mt-1.5 flex gap-2">
+                      {TIMER_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => setTimerSeconds(opt.value)}
+                          className={`flex-1 rounded-lg border px-2 py-1.5 text-xs font-medium transition-all duration-150 ${
+                            timerSeconds === opt.value
+                              ? "border-primary bg-primary/10 text-primary"
+                              : "border-gray-200 bg-gray-50 text-gray-600 hover:bg-white"
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex gap-3 justify-end pt-3 border-t border-gray-100">
                   <Button
                     type="button"
                     variant="ghost"
@@ -223,8 +330,8 @@ function AddNewInterview({ billingStatus }) {
                   <Button type="submit" disabled={loading}>
                     {loading ? (
                       <>
-                        <LoaderCircle className="animate-spin mr-2" />{" "}
-                        Generating from AI
+                        <LoaderCircle className="mr-2 h-4 w-4 animate-spin" />
+                        Generating from AI...
                       </>
                     ) : (
                       "Start Interview"

@@ -26,6 +26,20 @@ const userAnswerSchema = new mongoose.Schema(
     userEmail: {
       type: String,
     },
+    speechMetrics: {
+      wordCount: { type: Number },
+      durationSec: { type: Number },
+      wpm: { type: Number },
+      fillerCount: { type: Number },
+      fillerWords: [
+        {
+          word: { type: String },
+          count: { type: Number },
+        },
+      ],
+      paceLabel: { type: String },
+      clarityScore: { type: Number },
+    },
     createdAt: {
       type: String,
     },

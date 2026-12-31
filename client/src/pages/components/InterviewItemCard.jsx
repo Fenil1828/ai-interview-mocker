@@ -19,6 +19,12 @@ import {
 } from "@/components/ui/dialog";
 import { useApi } from "@/lib/api";
 
+const DIFFICULTY_STYLES = {
+  Beginner: "bg-emerald-50 text-emerald-700 border-emerald-200",
+  Intermediate: "bg-blue-50 text-blue-700 border-blue-200",
+  Senior: "bg-purple-50 text-purple-700 border-purple-200",
+};
+
 function InterviewItemCard({ interview, onDeleted }) {
   const navigate = useNavigate();
   const apiRequest = useApi();
@@ -50,6 +56,9 @@ function InterviewItemCard({ interview, onDeleted }) {
     }
   };
 
+  const roundType = interview?.roundType || "Technical";
+  const difficulty = interview?.difficulty || "Intermediate";
+
   return (
     <>
       <div className="group relative flex h-full flex-col justify-between rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-md">
@@ -64,7 +73,20 @@ function InterviewItemCard({ interview, onDeleted }) {
         </button>
 
         <div>
-          <h2 className="pr-8 text-base font-semibold tracking-tight text-gray-900 truncate">
+          <div className="flex flex-wrap items-center gap-1.5 pr-8 mb-2">
+            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-semibold text-gray-600">
+              {roundType}
+            </span>
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                DIFFICULTY_STYLES[difficulty] || DIFFICULTY_STYLES.Intermediate
+              }`}
+            >
+              {difficulty}
+            </span>
+          </div>
+
+          <h2 className="pr-6 text-base font-semibold tracking-tight text-gray-900 truncate">
             {interview?.jobPosition}
           </h2>
           {interview?.jobDesc && (

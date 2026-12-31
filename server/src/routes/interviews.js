@@ -14,7 +14,14 @@ router.use(authMiddleware);
 
 router.post("/", async (req, res) => {
   try {
-    const { jobPosition, jobDesc, jobExperience } = req.body;
+    const {
+      jobPosition,
+      jobDesc,
+      jobExperience,
+      roundType = "Technical",
+      difficulty = "Intermediate",
+      timerSeconds = 90,
+    } = req.body;
     if (!jobPosition || !jobDesc || jobExperience === undefined) {
       return res.status(400).json({
         error: "jobPosition, jobDesc, and jobExperience are required",
@@ -43,16 +50,50 @@ router.post("/", async (req, res) => {
     }
 
     const questionCount = process.env.INTERVIEW_QUESTION_COUNT || "5";
+    const allowedRounds = [
+      "Technical",
+      "HR / Behavioral",
+      "System Design",
+      "Rapid Fire",
+    ];
+    const allowedDifficulties = ["Beginner", "Intermediate", "Senior"];
+    const safeRound = allowedRounds.includes(roundType)
+      ? roundType
+      : "Technical";
+    const safeDifficulty = allowedDifficulties.includes(difficulty)
+      ? difficulty
+      : "Intermediate";
+    const safeTimer = [0, 60, 90, 120].includes(Number(timerSeconds))
+      ? Number(timerSeconds)
+      : 90;
+
+    const roundGuidance = {
+      Technical:
+        "Focus on core technical concepts, problem solving, debugging, and practical implementation details.",
+      "HR / Behavioral":
+        "Focus on behavioral, teamwork, conflict resolution, leadership, and STAR-method situational questions.",
+      "System Design":
+        "Focus on architecture, scalability, database choices, APIs, caching, reliability, and engineering trade-offs.",
+      "Rapid Fire":
+        "Ask crisp, direct, fast-paced questions answerable clearly in under 60 seconds.",
+    }[safeRound];
+
     const inputPrompt =
       "Job position: " +
       jobPosition +
       ", Job Description: " +
       jobDesc +
-      ", Years of Experience : " +
+      ", Years of Experience: " +
       jobExperience +
-      " , Depends on Job Position, Job Description & Years of Experience give us " +
+      ", Interview Round Type: " +
+      safeRound +
+      ", Difficulty Level: " +
+      safeDifficulty +
+      ". " +
+      roundGuidance +
+      " Give us " +
       questionCount +
-      " Interview question along with Answer in JSON format, Give us question and answer field on JSON";
+      " interview questions along with ideal answers in JSON format as an array with 'question' and 'answer' fields only.";
 
     const rawText = await generateGeminiText(inputPrompt);
     const mockJsonResp = cleanJsonResponse(rawText);
@@ -66,6 +107,9 @@ router.post("/", async (req, res) => {
       jobPosition,
       jobDesc,
       jobExperience: String(jobExperience),
+      roundType: safeRound,
+      difficulty: safeDifficulty,
+      timerSeconds: safeTimer,
       createdBy: req.user.email,
       createdAt: moment().format("DD-MM-yyyy"),
     });
