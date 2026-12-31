@@ -75,14 +75,14 @@ function Home() {
             How it Works
           </Link>
           </div>
-          <div className="px-4 mx-auto text-center md:max-w-screen-md lg:max-w-screen-lg">
-            <span className="text-xs font-semibold tracking-widest text-gray-400 uppercase">
+          <div className="px-4 mx-auto text-center md:max-w-screen-md lg:max-w-screen-lg lg:px-36">
+            <span className="font-semibold text-gray-400 uppercase">
               FEATURED IN
             </span>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-5 text-gray-400 sm:gap-x-12 md:mt-8 md:gap-x-16">
-              <div className="flex items-center justify-center transition-colors duration-200 hover:text-gray-800 dark:hover:text-gray-300">
+            <div className="flex flex-col items-center gap-6 mt-8 text-gray-500 sm:flex-row sm:justify-between sm:gap-0">
+              <div className="flex items-center justify-center hover:text-gray-800 dark:hover:text-gray-400">
                 <svg
-                  className="h-6 w-auto sm:h-7 md:h-8"
+                  className="h-8 w-auto"
                   viewBox="0 0 132 29"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -125,9 +125,9 @@ function Home() {
                   />
                 </svg>
               </div>
-              <div className="flex items-center justify-center transition-colors duration-200 hover:text-gray-800 dark:hover:text-gray-300">
+              <div className="flex items-center justify-center hover:text-gray-800 dark:hover:text-gray-400">
                 <svg
-                  className="h-7 w-auto sm:h-9 md:h-10"
+                  className="h-11 w-auto"
                   viewBox="0 0 208 42"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
@@ -146,9 +146,9 @@ function Home() {
                   />
                 </svg>
               </div>
-              <div className="flex items-center justify-center transition-colors duration-200 hover:text-gray-800 dark:hover:text-gray-300">
+              <div className="flex items-center justify-center hover:text-gray-800 dark:hover:text-gray-400">
                 <svg
-                  className="h-7 w-auto sm:h-9 md:h-10"
+                  className="h-11 w-auto"
                   viewBox="0 0 120 41"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
