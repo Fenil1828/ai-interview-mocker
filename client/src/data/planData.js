@@ -1,0 +1,35 @@
+export default [
+  {
+    id: "free",
+    name: "Free",
+    tagline: "Essential tools to try out AI mock interviews.",
+    cost: 0,
+    annualCost: 0,
+    ctaLabel: "Continue Free",
+    popular: false,
+    offering: [
+      { value: "Create 3 Free Mock Interviews", included: true },
+      { value: "Unlimited Interview Retakes", included: true },
+      { value: "Practice Question Bank", included: false },
+      { value: "Exclusive Interview Templates", included: false },
+      { value: "Priority Email Support", included: false },
+    ],
+  },
+  {
+    id: "monthly",
+    name: "Pro",
+    tagline: "Everything you need for serious interview prep.",
+    cost: 699,
+    annualCost: 559,
+    ctaLabel: "Upgrade to Pro",
+    popular: true,
+    isRazorpay: true,
+    offering: [
+      { value: "Unlimited AI Mock Interviews", included: true },
+      { value: "Unlimited Interview Retakes", included: true },
+      { value: "Full Practice Question Bank", included: true },
+      { value: "Exclusive Interview Templates", included: true },
+      { value: "Priority Email Support", included: true },
+    ],
+  },
+];
