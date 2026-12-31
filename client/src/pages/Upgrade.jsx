@@ -49,7 +49,7 @@ function Upgrade() {
         key: order.keyId,
         amount: order.amount,
         currency: order.currency,
-        name: "AI Interview Mocker",
+        name: "Kovai",
         description: `Pro Plan (${billing === "annual" ? "Annual" : "Monthly"}) — Unlimited Mock Interviews`,
         order_id: order.orderId,
         prefill: {

@@ -321,7 +321,7 @@ function LandingExtras() {
               Frequently Asked Questions
             </h2>
             <p className="mt-2 text-gray-500">
-              Quick answers about how AI Interview Mocker works
+              Quick answers about how Kovai works
             </p>
           </Reveal>
 
@@ -379,7 +379,7 @@ function LandingExtras() {
       <footer className="border-t border-gray-200 bg-secondary py-10 px-4">
         <div className="mx-auto flex max-w-screen-xl flex-col items-center justify-between gap-6 md:flex-row">
           <Link to="/" className="flex items-center gap-2">
-            <img src="/logo.svg" width={140} height={80} alt="logo" />
+            <img src="/logo.svg" alt="Kovai" className="h-8 w-auto" />
           </Link>
           <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-600">
             <Link to="/" className="hover:text-primary transition-colors">
@@ -417,7 +417,7 @@ function LandingExtras() {
             </Link>
           </div>
           <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} AI Interview Mocker. All rights
+            © {new Date().getFullYear()} Kovai. All rights
             reserved.
           </p>
         </div>

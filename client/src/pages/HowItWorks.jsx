@@ -104,7 +104,7 @@ function HowItWorks() {
           Step-by-Step Guide
         </span>
         <h2 className="mt-4 font-extrabold text-3xl md:text-4xl text-gray-900">
-          How <span className="text-primary">AI Interview Mocker</span> Works
+          How <span className="text-primary">Kovai</span> Works
         </h2>
         <p className="mt-3 text-gray-500">
           From entering your job role to reviewing personalized AI ratings—go

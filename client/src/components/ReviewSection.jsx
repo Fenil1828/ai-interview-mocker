@@ -201,7 +201,7 @@ function ReviewSection() {
         {!formOpen ? (
           <Reveal className="flex flex-col items-center gap-3 text-center">
             <p className="text-sm text-gray-500">
-              Practiced with AI Interview Mocker? Share your experience with
+              Practiced with Kovai? Share your experience with
               other candidates.
             </p>
             <button
@@ -319,7 +319,7 @@ function ReviewSection() {
                     required
                     rows={3}
                     maxLength={400}
-                    placeholder="Share how AI Interview Mocker helped your preparation..."
+                    placeholder="Share how Kovai helped your preparation..."
                     value={quote}
                     onChange={(e) => setQuote(e.target.value)}
                   />

@@ -15,10 +15,8 @@ function Header() {
       <Link to="/">
         <img
           src="/logo.svg"
-          width={160}
-          height={100}
-          alt="logo"
-          className="cursor-pointer"
+          alt="Kovai"
+          className="h-9 w-auto cursor-pointer"
         />
       </Link>
       <ul className="hidden md:flex gap-6">
