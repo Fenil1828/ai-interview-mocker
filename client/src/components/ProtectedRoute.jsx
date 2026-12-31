@@ -1,5 +1,5 @@
 import React from "react";
-import { RedirectToSignIn, useAuth } from "@clerk/clerk-react";
+import { RedirectToSignIn, useAuth } from "@clerk/react";
 
 function ProtectedRoute({ children }) {
   const { isLoaded, isSignedIn } = useAuth();

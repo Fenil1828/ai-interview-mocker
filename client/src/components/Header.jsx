@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { SignedIn, SignedOut, UserButton } from "@clerk/clerk-react";
+import { Show, UserButton } from "@clerk/react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
@@ -73,14 +73,14 @@ function Header() {
         </Link>
       </ul>
       <div>
-        <SignedIn>
+        <Show when="signed-in">
           <UserButton />
-        </SignedIn>
-        <SignedOut>
+        </Show>
+        <Show when="signed-out">
           <Link to="/sign-in">
             <Button size="sm">Sign In</Button>
           </Link>
-        </SignedOut>
+        </Show>
       </div>
     </div>
   );

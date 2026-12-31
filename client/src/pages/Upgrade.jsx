@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useUser } from "@clerk/clerk-react";
+import { useUser } from "@clerk/react";
 import { AlertCircle, CheckCircle2, Lock, RefreshCw, Zap } from "lucide-react";
 import { toast } from "sonner";
 import planData from "@/data/planData";
